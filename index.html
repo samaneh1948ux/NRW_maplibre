@@ -1,21 +1,76 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>NRW flood exposure</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heavy-rain exposure of homes in NRW</title>
 <link href="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.css" rel="stylesheet">
 <script src="https://unpkg.com/maplibre-gl@5/dist/maplibre-gl.js"></script>
-<style>body{margin:0}#map{position:absolute;inset:0}</style>
+<style>
+  body { margin: 0; font-family: Arial, Helvetica, sans-serif; }
+  #map { position: absolute; inset: 0; }
+  .panel {
+    position: absolute; z-index: 2; background: rgba(13, 27, 46, 0.88);
+    color: #e6eef8; border-radius: 6px; padding: 10px 12px; font-size: 12px; line-height: 1.4;
+  }
+  #title { top: 10px; left: 10px; max-width: 300px; }
+  #title h1 { margin: 0 0 4px; font-size: 15px; }
+  #title p { margin: 0; color: #a9bdd6; }
+  #legend { bottom: 34px; left: 10px; max-width: 250px; }
+  #legend h2 { margin: 8px 0 4px; font-size: 12px; }
+  #legend h2:first-child { margin-top: 0; }
+  .row { display: flex; align-items: center; margin: 3px 0; }
+  .swatch { width: 18px; height: 12px; margin-right: 8px; border: 1px solid #ffffff55; }
+  .nofill { background: transparent; border: 1px solid #ffffff; }
+  .hexcell { display: inline-flex; width: 30px; justify-content: center; margin-right: 6px; }
+  .hex {
+    background: #ff8a3d; border: none;
+    clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%);
+  }
+  .note { margin-top: 8px; color: #a9bdd6; font-size: 11px; }
+</style>
 </head>
 <body>
 <div id="map"></div>
+
+<div id="title" class="panel">
+  <h1>Heavy-rain exposure of homes in North Rhine-Westphalia</h1>
+  <p>One-hour rain that occurs once in ten years. Hexagons of 25 km&sup2;.</p>
+</div>
+
+<div id="legend" class="panel">
+  <h2>Share of homes flagged</h2>
+  <div class="row"><span class="swatch" style="background:#214869"></span>Under 5 percent</div>
+  <div class="row"><span class="swatch" style="background:#24679a"></span>5 to 10 percent</div>
+  <div class="row"><span class="swatch" style="background:#2a8bb8"></span>10 to 15 percent</div>
+  <div class="row"><span class="swatch" style="background:#55bfdf"></span>15 to 20 percent</div>
+  <div class="row"><span class="swatch" style="background:#b8f2ff"></span>Over 20 percent</div>
+  <div class="row"><span class="swatch nofill"></span>Fewer than 200 homes (no fill)</div>
+
+  <h2>Estimated residents in flagged homes</h2>
+  <div class="row"><span class="hexcell"><span class="hex" style="width:8px;height:8px"></span></span>Under 1,000</div>
+  <div class="row"><span class="hexcell"><span class="hex" style="width:12px;height:11px"></span></span>1,000 to 3,000</div>
+  <div class="row"><span class="hexcell"><span class="hex" style="width:17px;height:15px"></span></span>3,000 to 10,000</div>
+  <div class="row"><span class="hexcell"><span class="hex" style="width:23px;height:20px"></span></span>10,000 to 25,000</div>
+  <div class="row"><span class="hexcell"><span class="hex" style="width:29px;height:25px"></span></span>Over 25,000</div>
+
+  <div class="note">Colours and symbol sizes are taken from the ArcGIS web map. Data: ArcGIS Online, TUM project.</div>
+</div>
+
 <script>
-new maplibregl.Map({
-  container: 'map',
-  style: 'nrw_sprite/nrw_flood_style.json',
-  center: [7.4, 51.5],
-  zoom: 7.5
-});
+  var map = new maplibregl.Map({
+    container: 'map',
+    style: 'nrw_sprite/nrw_flood_style.json',
+    center: [7.4, 51.5],
+    zoom: 7.5,
+    attributionControl: true
+  });
+
+  // Zoom buttons and a compass (north arrow). The compass resets the map to north.
+  map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
+
+  // Scale bar in kilometres.
+  map.addControl(new maplibregl.ScaleControl({ maxWidth: 120, unit: 'metric' }), 'bottom-right');
 </script>
 </body>
 </html>
