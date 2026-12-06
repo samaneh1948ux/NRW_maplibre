@@ -1,0 +1,37 @@
+{
+  "hex_res_1": {
+    "x": 2,
+    "y": 2,
+    "width": 3,
+    "height": 3,
+    "pixelRatio": 1
+  },
+  "hex_res_2": {
+    "x": 7,
+    "y": 2,
+    "width": 11,
+    "height": 10,
+    "pixelRatio": 1
+  },
+  "hex_res_3": {
+    "x": 20,
+    "y": 2,
+    "width": 19,
+    "height": 16,
+    "pixelRatio": 1
+  },
+  "hex_res_4": {
+    "x": 41,
+    "y": 2,
+    "width": 27,
+    "height": 24,
+    "pixelRatio": 1
+  },
+  "hex_res_5": {
+    "x": 70,
+    "y": 2,
+    "width": 36,
+    "height": 31,
+    "pixelRatio": 1
+  }
+}

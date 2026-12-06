@@ -1,0 +1,19 @@
+{
+  "id": "nrw_hex_res_symbols",
+  "type": "symbol",
+  "source": "NRW_DOTSRC",
+  "layout": {
+    "icon-image": [
+      "step",
+      ["get", "sum_res_flag"],
+      "nrw:hex_res_1",
+      1000, "nrw:hex_res_2",
+      3000, "nrw:hex_res_3",
+      10000, "nrw:hex_res_4",
+      25000, "nrw:hex_res_5"
+    ],
+    "icon-allow-overlap": true,
+    "icon-ignore-placement": true,
+    "icon-size": 1
+  }
+}
