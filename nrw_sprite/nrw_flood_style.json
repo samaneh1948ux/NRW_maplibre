@@ -12,7 +12,7 @@
     },
     "NRW_HEX": {
       "type": "geojson",
-      "data": "https://api.maptiler.com/data/01a24b4a-49f4-7a67-95cd-cfb9c927ecae/features.json?key=dl3LcFGGu0CFvpVOEEcd"
+    "data": "https://services1.arcgis.com/DbPykcCwUUYq5zKg/arcgis/rest/services/Rain_NRW_hex_map_WFL1/FeatureServer/2/query?where=1%3D1&outFields=*&outSR=4326&f=geojson"
     },
     "NRW_BORDER": {
       "type": "geojson",
