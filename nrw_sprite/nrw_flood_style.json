@@ -1,0 +1,352 @@
+{
+  "version": 8,
+  "sprite": "https://raw.githubusercontent.com/samaneh1948ux/NRW_maplibre/main/nrw_sprite/sprite",
+  "glyphs": "https://basemaps.arcgis.com/arcgis/rest/services/World_Basemap_v2/VectorTileServer/resources/fonts/{fontstack}/{range}.pbf",
+  "sources": {
+    "esri": {
+      "type": "vector",
+      "url": "https://basemaps.arcgis.com/arcgis/rest/services/World_Basemap_v2/VectorTileServer",
+      "tiles": [
+        "https://basemaps.arcgis.com/arcgis/rest/services/World_Basemap_v2/VectorTileServer/tile/{z}/{y}/{x}.pbf"
+      ]
+    },
+    "NRW_HEX": {
+      "type": "geojson",
+      "data": "https://api.maptiler.com/data/01a24b4a-49f4-7a67-95cd-cfb9c927ecae/features.json?key=dl3LcFGGu0CFvpVOEEcd"
+    },
+    "NRW_BORDER": {
+      "type": "geojson",
+      "data": "https://services1.arcgis.com/DbPykcCwUUYq5zKg/arcgis/rest/services/Rain_NRW_hex_map_WFL1/FeatureServer/0/query?where=1%3D1&outFields=*&outSR=4326&f=geojson"
+    },
+    "NRW_DOTSRC": {
+      "type": "geojson",
+      "data": "https://services1.arcgis.com/DbPykcCwUUYq5zKg/arcgis/rest/services/Rain_NRW_hex_map_WFL1/FeatureServer/1/query?where=1%3D1&outFields=*&outSR=4326&f=geojson"
+    }
+  },
+  "layers": [
+    {
+      "id": "background",
+      "type": "background",
+      "paint": {
+        "background-color": "#0D1B2E"
+      },
+      "layout": {
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "hex_exposure",
+      "type": "fill",
+      "source": "NRW_HEX",
+      "paint": {
+        "fill-color": [
+          "case",
+          [
+            "<",
+            ["get", "sum_homes"],
+            200
+          ],
+          "rgba(0,0,0,0)",
+          [
+            "step",
+            ["get", "share_pct"],
+            "#1d4068",
+            5,
+            "#1f6296",
+            10,
+            "#2a8bbd",
+            15,
+            "#4cc0e0",
+            20,
+            "#bdf0ff"
+          ]
+        ],
+        "fill-outline-color": "#0D1B2E"
+      },
+      "layout": {
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "nrw_border",
+      "type": "line",
+      "source": "NRW_BORDER",
+      "paint": {
+        "line-color": "#d6e2f0",
+        "line-width": 1.5,
+        "line-opacity": 1
+      },
+      "layout": {
+        "visibility": "visible"
+      }
+    },
+    {
+      "id": "Population",
+      "type": "symbol",
+      "source": "NRW_DOTSRC",
+      "layout": {
+        "icon-image": [
+          "step",
+          ["get", "sum_res_flag"],
+          "hex_res_1",
+          1000,
+          "hex_res_2",
+          3000,
+          "hex_res_3",
+          10000,
+          "hex_res_4",
+          25000,
+          "hex_res_5"
+        ],
+        "icon-size": [
+          "interpolate",
+          ["linear"],
+          ["zoom"],
+          5,
+          0.2,
+          7,
+          0.4,
+          9,
+          0.7,
+          11,
+          1
+        ],
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true
+      }
+    },
+    {
+      "id": "Marine area",
+      "type": "fill",
+      "source": "esri",
+      "source-layer": "Marine area",
+      "layout": {},
+      "paint": {"fill-color": "#102A47"}
+    },
+    {
+      "id": "Water area small scale",
+      "type": "fill",
+      "source": "esri",
+      "source-layer": "Water area small scale",
+      "minzoom": 1,
+      "maxzoom": 5,
+      "layout": {},
+      "paint": {"fill-color": "#102A47"}
+    },
+    {
+      "id": "Water area medium scale/Lake or river",
+      "type": "fill",
+      "source": "esri",
+      "source-layer": "Water area medium scale",
+      "filter": ["==", "_symbol", 0],
+      "minzoom": 5,
+      "maxzoom": 7,
+      "layout": {},
+      "paint": {"fill-color": "#102A47"}
+    },
+    {
+      "id": "Water area large scale/Lake or river",
+      "type": "fill",
+      "source": "esri",
+      "source-layer": "Water area large scale",
+      "filter": ["==", "_symbol", 0],
+      "minzoom": 7,
+      "maxzoom": 11,
+      "layout": {},
+      "paint": {"fill-color": "#102A47"}
+    },
+    {
+      "id": "Water area/Lake, river or bay",
+      "type": "fill",
+      "source": "esri",
+      "source-layer": "Water area",
+      "filter": ["==", "_symbol", 7],
+      "minzoom": 11,
+      "layout": {},
+      "paint": {"fill-color": "#102A47"}
+    },
+    {
+      "id": "Water line small scale",
+      "type": "line",
+      "source": "esri",
+      "source-layer": "Water line small scale",
+      "minzoom": 1,
+      "maxzoom": 5,
+      "layout": {"line-join": "round"},
+      "paint": {
+        "line-color": "#1D4268",
+        "line-width": 0.5
+      }
+    },
+    {
+      "id": "Water line medium scale",
+      "type": "line",
+      "source": "esri",
+      "source-layer": "Water line medium scale",
+      "minzoom": 5,
+      "maxzoom": 7,
+      "layout": {"line-join": "round"},
+      "paint": {
+        "line-color": "#1D4268",
+        "line-width": 0.6
+      }
+    },
+    {
+      "id": "Water line large scale",
+      "type": "line",
+      "source": "esri",
+      "source-layer": "Water line large scale",
+      "minzoom": 7,
+      "maxzoom": 11,
+      "layout": {
+        "line-cap": "round",
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#1D4268",
+        "line-width": 0.7
+      }
+    },
+    {
+      "id": "Water line/Stream or river",
+      "type": "line",
+      "source": "esri",
+      "source-layer": "Water line",
+      "filter": ["==", "_symbol", 0],
+      "minzoom": 11,
+      "layout": {"line-cap": "round"},
+      "paint": {
+        "line-color": "#1D4268",
+        "line-width": 0.8
+      }
+    },
+    {
+      "id": "Boundary line/Admin0/0",
+      "type": "line",
+      "source": "esri",
+      "source-layer": "Boundary line",
+      "filter": [
+        "all",
+        ["==", "_symbol", 0],
+        ["!in", "Viz", 3]
+      ],
+      "minzoom": 1,
+      "layout": {"line-join": "round"},
+      "paint": {
+        "line-color": "#2A4A70",
+        "line-width": {
+          "base": 1.2,
+          "stops": [
+            [4, 0.5],
+            [8, 0.7],
+            [14, 1]
+          ]
+        }
+      }
+    },
+    {
+      "id": "Admin1 area/label/names",
+      "type": "symbol",
+      "source": "esri",
+      "source-layer": "Admin1 area/label",
+      "minzoom": 5,
+      "maxzoom": 10,
+      "layout": {
+        "text-font": [
+          "Audiowide Regular"
+        ],
+        "text-max-width": 8,
+        "text-field": "{_name}",
+        "text-padding": 1,
+        "symbol-avoid-edges": true,
+        "text-transform": "uppercase",
+        "text-size": {
+          "stops": [[5, 9], [9, 14]]
+        },
+        "text-letter-spacing": {
+          "stops": [[4, 0.1], [8, 0.3]]
+        }
+      },
+      "paint": {"text-color": "#46688F"}
+    },
+    {
+      "id": "Admin0 point/names",
+      "type": "symbol",
+      "source": "esri",
+      "source-layer": "Admin0 point",
+      "minzoom": 2,
+      "maxzoom": 10,
+      "layout": {
+        "text-font": [
+          "Audiowide Regular"
+        ],
+        "text-max-width": 6,
+        "text-field": "{_name}",
+        "text-padding": 1,
+        "symbol-avoid-edges": true,
+        "text-transform": "uppercase",
+        "text-size": {
+          "stops": [
+            [2, 9],
+            [6, 14],
+            [10, 18]
+          ]
+        },
+        "text-letter-spacing": {
+          "stops": [[2, 0.15], [8, 0.5]]
+        }
+      },
+      "paint": {"text-color": "#5F86B3"}
+    }
+  ],
+  "metadata": {
+    "arcgisStyleUrl": "https://www.arcgis.com/sharing/rest/content/items/a3fb7bd077784b139c1d3e63788741f0/resources/styles/root.json",
+    "arcgisOriginalItemTitle": "Flood Base",
+    "arcgisEditorExtents": [
+      {
+        "spatialReference": {
+          "latestWkid": 3857,
+          "wkid": 102100
+        },
+        "xmin": 758698.4159840648,
+        "ymin": 6796453.650604671,
+        "xmax": 777425.4879139077,
+        "ymax": 6805549.656970594
+      },
+      {
+        "spatialReference": {
+          "latestWkid": 3857,
+          "wkid": 102100
+        },
+        "xmin": -410333.6966054133,
+        "ymin": 6502506.582114626,
+        "xmax": 382165.4126550834,
+        "ymax": 6903648.106555125
+      },
+      {
+        "spatialReference": {
+          "latestWkid": 3857,
+          "wkid": 102100
+        },
+        "xmin": -8599918.03660021,
+        "ymin": 4692850.975702577,
+        "xmax": -8550386.84227144,
+        "ymax": 4717922.320980103
+      },
+      {
+        "spatialReference": {
+          "latestWkid": 3857,
+          "wkid": 102100
+        },
+        "xmin": 16831511.76286968,
+        "ymin": -4011770.0438812044,
+        "xmax": 16833059.612692453,
+        "ymax": -4010986.564341282
+      }
+    ],
+    "arcgisMinimapVisibility": true,
+    "maputnik:renderer": "mlgljs"
+  },
+  "id": "17jm7ud",
+  "light": {"anchor": "viewport"}
+}
